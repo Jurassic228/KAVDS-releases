@@ -12,7 +12,7 @@ KAVDS replaces the way a game's vehicles move. The engine calculates the tyres, 
 
 | Game | State |
 |---|---|
-| Project Zomboid (Build 42) | early version, drivable |
+| Project Zomboid (Build 42) | early version, drivable · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) |
 
 More games will follow.
 
@@ -28,7 +28,7 @@ More games will follow.
 
 - Windows 10 or 11, 64-bit
 - Project Zomboid Build 42 (42.22 or newer)
-- The **ZombieBuddy** mod (2.3.0 or newer) from the Steam Workshop
+- The [**ZombieBuddy**](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) mod (2.3.0 or newer) from the Steam Workshop
 - Optional: the **Project Viewpoint** mod, for the road look
 
 ## Install
@@ -38,6 +38,8 @@ More games will follow.
 3. On the **Games** page, connect Project Zomboid. KAVDS puts the mod into the game and keeps it up to date.
 4. In the game's mod list, switch on **ZombieBuddy** and **KAVDS**. The first time, ZombieBuddy asks you to allow KAVDS. Allow it.
 5. Keep `KAVDS.exe` running while you play. In a car, press **F7** for the menu.
+
+**The mod is also in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291).** You can subscribe to it there instead of step 3, but subscribing alone does nothing: `KAVDS.exe` from this page is still needed, it reads your devices and brings the engine. If you subscribed, do not connect the game on the Games page as well, or you get two copies.
 
 Changing gear needs the clutch, or perfectly matched revs. If you let the clutch out too fast in gear, the engine stalls.
 
