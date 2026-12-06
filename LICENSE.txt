@@ -1,0 +1,53 @@
+KAVDS - Kernel for Advanced Vehicle Dynamics Simulation, by KAMIKAZE
+Terms of use
+
+
+KAVDS is free. Copyright (c) KAMIKAZE. All rights reserved, except what is allowed below.
+
+YOU MAY, freely and without asking:
+
+  - download, install and use KAVDS, and play with it;
+  - make videos, streams and screenshots with it, also ones that earn money;
+  - make physics profiles for cars, dashboards and road styles for KAVDS, and publish them in your own mods.
+    What you make is yours.
+
+YOU MAY NOT:
+
+  - change KAVDS (KAVDS.exe, kavds.dll, KAVDS.jar, the mod's own Lua and other files),
+    decompile or take it apart, or publish a changed version of it;
+  - put KAVDS, whole or in part, into another mod or program;
+  - upload KAVDS again anywhere, under any name. Link to this page instead;
+  - sell KAVDS or anything that contains it.
+
+Your mod does not need a copy of KAVDS: players install KAVDS itself.
+For anything else, ask the author first. KAVDS comes as it is, without any warranty.
+
+The scanned asphalt and ground textures are made from Poly Haven scans (CC0, polyhaven.com).
+
+
+---------------------------------------------------------------------------------------------------
+KAVDS - Kernel for Advanced Vehicle Dynamics Simulation, от KAMIKAZE
+Условия использования
+
+
+KAVDS бесплатный. Авторские права (c) KAMIKAZE. Все права защищены, кроме разрешённого ниже.
+
+МОЖНО, свободно и без спроса:
+
+  - скачивать, ставить и пользоваться KAVDS, играть с ним;
+  - снимать видео, стримы и скриншоты с ним, в том числе те, что приносят деньги;
+  - делать для KAVDS профили физики машин, приборки и стили дорог и выкладывать их в своих модах.
+    Сделанное тобой принадлежит тебе.
+
+НЕЛЬЗЯ:
+
+  - менять KAVDS (KAVDS.exe, kavds.dll, KAVDS.jar, собственные Lua и другие файлы мода),
+    декомпилировать и разбирать его, выкладывать изменённую версию;
+  - вставлять KAVDS целиком или частями в другой мод или программу;
+  - перевыкладывать KAVDS куда-либо под любым именем. Вместо этого давай ссылку на эту страницу;
+  - продавать KAVDS или то, в чём он есть.
+
+Твоему моду копия KAVDS не нужна: игроки ставят сам KAVDS.
+Обо всём остальном сначала спроси автора. KAVDS поставляется как есть, без каких-либо гарантий.
+
+Сканы асфальта и грунта сделаны из сканов Poly Haven (CC0, polyhaven.com).
