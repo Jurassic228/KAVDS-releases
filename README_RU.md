@@ -8,15 +8,15 @@
 
 | Игра | Состояние |
 |---|---|
-| Project Zomboid (Build 42) | ранняя версия, ездить можно · [Мастерская Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) |
+| Project Zomboid (Build 42) | ранняя версия, ездить можно · [Мастерская Steam: Initial Z](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) |
 
 ## Как начать
 
-Нужны Windows 10 или 11 (64 бита) и Project Zomboid Build 42.22 или новее.
+Нужны Windows 10 или 11 (64 бита) и Project Zomboid Build 42.22 или новее. Про Linux смотри [ниже](#linux-экспериментально).
 
 ### 1. Подпишись на моды в Steam
 
-[ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) и [KAVDS](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) нужны оба. [Project Viewpoint](https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528) ставить не обязательно, но с ним намного красивее.
+[ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) и [KAVDS](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) нужны оба. В Мастерской Steam мод KAVDS для Project Zomboid называется **Initial Z**, а в списке модов игры — KAVDS. [Project Viewpoint](https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528) ставить не обязательно, но с ним намного красивее.
 
 ![Подписка](guide/ru/1_subscribe.jpg)
 
@@ -79,6 +79,16 @@ DLSS 5 в фоторежиме работает по желанию и толь�
 ## Обновление
 
 Мод Steam обновляет сам. Скачай ещё и новый `KAVDS.exe` со страницы [Releases](../../releases/latest): движок идёт с ним.
+
+## Linux (экспериментально)
+
+KAVDS.exe работает только в Windows. Для родной Linux-версии игры есть файл движка `kavds.so` (нужна версия мода 0.7.2 или новее):
+
+1. Скачай `kavds.so` на странице [Releases](../../releases/latest).
+2. Положи его в `~/Zomboid/KAVDS/engine/` (недостающие папки создай).
+3. Запусти игру. Управляй клавиатурой или геймпадом.
+
+На настоящем Linux его ещё не проверяли. Если не работает, открой issue и приложи `~/Zomboid/console.txt`.
 
 ## Если что-то не так
 

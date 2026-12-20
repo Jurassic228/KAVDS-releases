@@ -8,15 +8,15 @@ This is not just a mod. KAVDS is a physics engine that plugs into a game and tak
 
 | Game | State |
 |---|---|
-| Project Zomboid (Build 42) | early version, drivable · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) |
+| Project Zomboid (Build 42) | early version, drivable · [Steam Workshop: Initial Z](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) |
 
 ## How to start
 
-You need Windows 10 or 11 (64-bit) and Project Zomboid Build 42.22 or newer.
+You need Windows 10 or 11 (64-bit) and Project Zomboid Build 42.22 or newer. On Linux, see [Linux](#linux-experimental).
 
 ### 1. Subscribe to the mods on Steam
 
-[ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) and [KAVDS](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) are both required. [Project Viewpoint](https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528) is optional, but recommended.
+[ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) and [KAVDS](https://steamcommunity.com/sharedfiles/filedetails/?id=3851900291) are both required. In the Steam Workshop the KAVDS mod for Project Zomboid is called **Initial Z**; in the game's mod list it is KAVDS. [Project Viewpoint](https://steamcommunity.com/sharedfiles/filedetails/?id=3809306528) is optional, but recommended.
 
 ![Subscribe](guide/en/1_subscribe.jpg)
 
@@ -79,6 +79,16 @@ DLSS 5 in the photo mode is optional and needs an NVIDIA card. KAVDS does not in
 ## Updating
 
 Steam updates the mod by itself. Download the new `KAVDS.exe` from [Releases](../../releases/latest) too: the engine comes with it.
+
+## Linux (experimental)
+
+KAVDS.exe runs on Windows only. For the native Linux version of the game there is the engine file `kavds.so` (mod version 0.7.2 or newer):
+
+1. Download `kavds.so` from [Releases](../../releases/latest).
+2. Put it into `~/Zomboid/KAVDS/engine/` (create the folders if they are missing).
+3. Start the game. Drive with a keyboard or a gamepad.
+
+It has not been tested on a real Linux machine yet. If it does not work, open an issue and attach `~/Zomboid/console.txt`.
 
 ## Problems
 
