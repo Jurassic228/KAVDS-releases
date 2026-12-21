@@ -76,6 +76,13 @@ Hills, puddles, replays, the photo mode and the drone need Project Viewpoint. In
 
 DLSS 5 in the photo mode is optional and needs an NVIDIA card. KAVDS does not include NVIDIA's file: you have to find `nvngx_dlssnr.dll` yourself and put it into `Zomboid\KAVDS\lab`. Everything else works without it.
 
+## For mod authors: the SDK
+
+Give your car its own physics with one text file, or start from ours: the numbers of every car KAVDS knows are in the package. You can also draw your own dashboards, make road styles, and change a car while it drives from Lua (wear, parts, cargo).
+
+- [Read the guide](sdk/README.md)
+- [Download KAVDS_SDK.zip](https://github.com/Jurassic228/KAVDS-releases/releases/download/sdk-1/KAVDS_SDK.zip): the guide, templates, the cars' physics, a working example mod and a checker that test-drives a profile without the game
+
 ## Updating
 
 Steam updates the mod by itself. Download the new `KAVDS.exe` from [Releases](../../releases/latest) too: the engine comes with it.

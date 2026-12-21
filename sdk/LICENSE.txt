@@ -1,0 +1,41 @@
+KAVDS - Kernel for Advanced Vehicle Dynamics Simulation, by KAMIKAZE
+Terms of use for the mod and its SDK
+
+
+YOU MAY, freely and without asking:
+
+  - make physics profiles for your own cars and for any other cars (.ini files, "media/kavds");
+  - make widgets, dashboards and maps with the KAVDS interface engine;
+  - copy and change everything in "example", "template.ini" and the files in "profiles" for this;
+  - publish all of that in your own mods. What you make is yours;
+  - run the check tool (kavds.bat) on your profiles.
+
+YOU MAY NOT:
+
+  - change the KAVDS core: the physics and the rest of the mod's code
+    (KAVDS.jar, kavds.dll, kavds-core.jar, the mod's own Lua files), or publish a changed version of it;
+  - put the core, whole or in part, into another mod or program, or upload KAVDS again under any name.
+
+Your mod does not need a copy of KAVDS: players install KAVDS itself, and it finds your files.
+For anything else, ask the author first. KAVDS comes as it is, without any warranty.
+
+
+---------------------------------------------------------------------------------------------------
+Условия использования мода и SDK
+
+МОЖНО, свободно и без спроса:
+
+  - делать профили физики для своих и любых других машин (файлы .ini, "media/kavds");
+  - делать виджеты, приборки и карты на интерфейсном движке KAVDS;
+  - для этого копировать и менять всё из "example", "template.ini" и файлы из "profiles";
+  - публиковать всё это в своих модах. Сделанное тобой принадлежит тебе;
+  - проверять свои профили программой kavds.bat.
+
+НЕЛЬЗЯ:
+
+  - менять ядро KAVDS: физику и остальной код мода
+    (KAVDS.jar, kavds.dll, kavds-core.jar, собственные Lua-файлы мода), и публиковать изменённую версию;
+  - вставлять ядро целиком или частями в другой мод или программу и перевыкладывать KAVDS под любым именем.
+
+Твоему моду копия KAVDS не нужна: игроки ставят сам KAVDS, и он находит твои файлы.
+Обо всём остальном сначала спроси автора. KAVDS поставляется как есть, без каких-либо гарантий.
