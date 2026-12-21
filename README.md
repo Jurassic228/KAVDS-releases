@@ -70,7 +70,7 @@ KAVDS works without these mods, but I strongly advise playing with all three.
 - **Your devices.** Wheels with force feedback, pedals, H-shifters, handbrakes, button boxes, Xbox and DualSense gamepads, keyboard.
 - **Road, all-terrain and mud tyres.** Change them in F7, Tuning.
 - **Rally stages.** Gravel, sand, clay and mud, jumps, puddles, ruts.
-- **Cameras.** Cabin, bonnet, bumper and chase views, replays, a drone and a photo mode.
+- **Cameras.** Cabin, bonnet, bumper and chase views, replays with 15 filters, a drone and a photo mode.
 
 Hills, puddles, replays, the photo mode and the drone need Project Viewpoint. In the usual view from above the ground stays flat.
 

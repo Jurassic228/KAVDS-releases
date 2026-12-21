@@ -350,9 +350,9 @@ end
 - Several mods at once: shares multiply, loads and drags add up, the lower rev limit counts. Of words, gearboxes and ratios, the one from the mod whose name comes last in the alphabet counts. The gearbox the player has chosen in F7 always wins.
 - A mistake in a name or value is written to the game's log once and left out; the car drives on.
 - The API is client side. KAVDS counts the physics on the driver's computer, so on a server your mod has to bring its state to the driver's client, for example with `transmitModData`.
-- In KAVDS 0.7.3 call `KAVDS_API.base()` without the vehicle: it answers for the car being driven. With a vehicle it answers from the next version on.
+- `KAVDS_API.base(vehicle)` answers from 0.7.4 on. In 0.7.3 and older call `KAVDS_API.base()` without the vehicle: it answers for the car being driven.
 - Values are not saved. Say them again after loading, when the player gets in.
-- The weight of things in the trunk and of passengers is not taken from the game: say it with `load_kg`.
+- From 0.7.4 on KAVDS weighs the trunk, the seats and the people in the car itself, and `KAVDS_API.counts_cargo` is `true`. Then use `load_kg` only for what the game does not know, or it counts twice. In 0.7.3 and older say all of it with `load_kg`.
 
 ## 5. Terms
 
