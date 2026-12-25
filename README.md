@@ -42,15 +42,15 @@ Open **Mods** in the main menu and switch on ZombieBuddy and KAVDS. At the first
 
 ### 5. Get in a car and press F7
 
-Choose what you drive with (wheel, gamepad or keyboard) and the gearbox: H-pattern with a clutch, no clutch, or automatic. If you do not like how a car drives, press **The car's author**: the car goes back to its own physics.
+Choose what you drive with (wheel, gamepad or keyboard) and the driving aids: **Easy**, **Normal** or **Sim** set the gearbox, ABS, TCS and ESC at once, **Set up** opens each of them (H-pattern with a clutch, no clutch, automatic...). If you do not like how a car drives, press **The car's author**: the car goes back to its own physics.
 
 ![The menu](guide/en/5_drive.jpg)
 
 With a clutch, let it out gently: too fast, and the engine stalls.
 
-### 6. Press F8 and build your own stage
+### 6. Press F8 and build your own track
 
-Mark the start and the finish on the map, choose what the road is made of, press **Build**. The **Spectators** button at the top sets up the zombie fans by the road. You can give them your own sounds.
+At the top choose **Rally / offroad** or **Drift pad**. Mark the start and the finish on the map (a pad needs one spot), set the sliders, press **Build**. A drift pad can also take the shape of a known track: DP, KK, YZW, SC, TMD or MH. The **Spectators** button at the top sets up the zombie fans by the road. You can give them your own sounds. Stop by them and honk: one may get in as your co-driver.
 
 ![Stages](guide/en/6_stages.jpg)
 
