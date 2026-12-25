@@ -48,6 +48,8 @@ Choose what you drive with (wheel, gamepad or keyboard) and the driving aids: **
 
 With a clutch, let it out gently: too fast, and the engine stalls.
 
+On the keyboard, **Keyboard...** switches on smooth pedals: while you hold W or S the gas and the brake go down bit by bit, as with a foot, so a strong car no longer spins its wheels at the first touch. There you also choose a clutch key (C, Z, X or Alt) for a real H-pattern on the keys.
+
 ### 6. Press F8 and build your own track
 
 At the top choose **Rally / offroad** or **Drift pad**. Mark the start and the finish on the map (a pad needs one spot), set the sliders, press **Build**. A drift pad can also take the shape of a known track: DP, KK, YZW, SC, TMD or MH. The **Spectators** button at the top sets up the zombie fans by the road. You can give them your own sounds. Stop by them and honk: one may get in as your co-driver.
@@ -67,7 +69,7 @@ KAVDS works without these mods, but I strongly advise playing with all three.
 ## What you get
 
 - **Cars that behave like cars.** Weight, tyres, engine, clutch, gearbox and drivetrain are calculated for every car. They slide, stall and get stuck in mud.
-- **Your devices.** Wheels with force feedback, pedals, H-shifters, handbrakes, button boxes, Xbox and DualSense gamepads, keyboard.
+- **Your devices.** Wheels with force feedback, pedals, H-shifters, handbrakes, button boxes, Xbox and DualSense gamepads, a keyboard with smooth pedals.
 - **Road, all-terrain and mud tyres.** Change them in F7, Tuning.
 - **Track generator.** Rally stages on gravel, sand, clay and mud with jumps, puddles and ruts, or asphalt drift pads with floodlights at night.
 - **Cameras.** Cabin, bonnet, bumper and chase views, replays with 16 filters, a drone and a photo mode with presets. Every module can be switched off.
