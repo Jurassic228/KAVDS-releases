@@ -69,7 +69,7 @@ KAVDS works without these mods, but I strongly advise playing with all three.
 - **Cars that behave like cars.** Weight, tyres, engine, clutch, gearbox and drivetrain are calculated for every car. They slide, stall and get stuck in mud.
 - **Your devices.** Wheels with force feedback, pedals, H-shifters, handbrakes, button boxes, Xbox and DualSense gamepads, keyboard.
 - **Road, all-terrain and mud tyres.** Change them in F7, Tuning.
-- **Rally stages.** Gravel, sand, clay and mud, jumps, puddles, ruts.
+- **Track generator.** Rally stages on gravel, sand, clay and mud with jumps, puddles and ruts, or asphalt drift pads with floodlights at night.
 - **Cameras.** Cabin, bonnet, bumper and chase views, replays with 16 filters, a drone and a photo mode with presets. Every module can be switched off.
 
 Hills, puddles, replays, the photo mode and the drone need Project Viewpoint. In the usual view from above the ground stays flat.
@@ -81,7 +81,7 @@ DLSS 5 in the photo mode is optional and needs an NVIDIA card. KAVDS does not in
 Give your car its own physics with one text file, or start from ours: the numbers of every car KAVDS knows are in the package. You can also draw your own dashboards, make road styles, and change a car while it drives from Lua (wear, parts, cargo).
 
 - [Read the guide](sdk/README.md)
-- [Download KAVDS_SDK.zip](https://github.com/Jurassic228/KAVDS-releases/releases/download/sdk-1/KAVDS_SDK.zip): the guide, templates, the cars' physics, a working example mod and a checker that test-drives a profile without the game
+- [Download KAVDS_SDK.zip](https://github.com/Jurassic228/KAVDS-releases/releases/download/sdk-2/KAVDS_SDK.zip): the guide, templates, the cars' physics, a working example mod and a checker that test-drives a profile without the game
 
 ## Updating
 

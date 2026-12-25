@@ -1,4 +1,4 @@
-[Русский](README_RU.md) · [Download KAVDS_SDK.zip](https://github.com/Jurassic228/KAVDS-releases/releases/download/sdk-1/KAVDS_SDK.zip)
+[Русский](README_RU.md) · [Download KAVDS_SDK.zip](https://github.com/Jurassic228/KAVDS-releases/releases/download/sdk-2/KAVDS_SDK.zip)
 
 # KAVDS SDK
 
@@ -9,6 +9,29 @@ KAVDS is a driving physics mod for Project Zomboid B42 (in the Steam Workshop: [
 3. add **styles of asphalt and ground** to Surface FX: numbers in a text file, or your own GLSL shader;
 4. **change a car while it drives** from Lua: power, clutch, gearbox, brakes, tyres, load. For mods with wear, parts or cargo.
 
+From version **0.7.6** on also:
+
+5. make **your own PostFX filter**: with numbers, in a picture editor or with a shader;
+6. share **photo presets**;
+7. hear from Lua about **events**: drift, jump, hit, gear, start and finish of a stage;
+8. put together a **stage recipe**, and give a friend one exact stage as a **code**;
+9. give a car **its own sounds**: engine, turbo, tyres, and replace **the sounds of the ground**;
+10. bring **your own spectators**: outfits, posters, lines, voices, reactions.
+
+Much of this needs no code and not even a mod: a text file in a folder, and a second later it is in the game. Older versions of KAVDS just do not notice the new files.
+
+| Without a mod, for yourself | Where it goes |
+|---|---|
+| physics of a car | `Zomboid/KAVDS_profiles/` |
+| surface | `Zomboid/KAVDS_surfaces/` |
+| filter | `Zomboid/KAVDS_filters/` |
+| photo presets | `Zomboid/KAVDS_photo/` |
+| stage recipe | `Zomboid/KAVDS_stages/` |
+| sounds | `Zomboid/KAVDS_sounds/` |
+| spectators | `Zomboid/KAVDS_fans/` |
+
+The `Zomboid` folder is in your user folder: `C:\Users\name\Zomboid`. KAVDS finds a new folder within ten seconds or so. In a mod the same files lie in `42/media/kavds/`, in the folders `surfaces`, `filters`, `photo`, `stages`, `sounds`, `fans`; the physics of cars lies in `kavds` itself.
+
 Your mod does not have to depend on KAVDS. Without KAVDS the game ignores these files, and the car drives as its vehicle script says.
 
 | In the package | What it is |
@@ -17,7 +40,8 @@ Your mod does not have to depend on KAVDS. Without KAVDS the game ignores these 
 | `template_surface.ini` | every setting of a surface style, explained |
 | `kavds.bat` | finds mistakes in a profile and test-drives the car without the game |
 | `profiles/` | the cars KAVDS ships with, to start from |
-| `example/KAVDS_Example/` | a small working mod: one car, one widget, one dashboard |
+| `neutral_lut.png` | an untouched table of colours for a filter of yours |
+| `example/KAVDS_Example/` | a working mod with a finished example for every section: copy it and change it |
 | `tools/` | what the checker needs to run |
 | `LICENSE.txt` | what is allowed |
 
@@ -307,7 +331,7 @@ end
 | `KAVDS_API.clear(vehicle, mod)` | takes everything of your mod off |
 | `KAVDS_API.get(vehicle, mod)` | what your mod has said, or `nil` |
 | `KAVDS_API.base(vehicle)` | the car's own numbers without anybody's changes, or `nil` if it is not being driven with KAVDS physics now: `hp, hpRpm, nm, nmRpm, mass, front, rev_limit, idle, clutch_nm, brake_nm, gear_ratios, final_drive, reverse_ratio, drive, diff` |
-| `KAVDS_API.version` | now 1 |
+| `KAVDS_API.version` | 1; from KAVDS 0.7.6 on 2: there are events (section 7) |
 
 `vehicle` is the game's own `BaseVehicle`, `mod` is any name of yours. Call it as often as you like: the same values again cost nothing. New ones reach the car at most ten times a second.
 
@@ -354,6 +378,342 @@ end
 - Values are not saved. Say them again after loading, when the player gets in.
 - From 0.7.4 on KAVDS weighs the trunk, the seats and the people in the car itself, and `KAVDS_API.counts_cargo` is `true`. Then use `load_kg` only for what the game does not know, or it counts twice. In 0.7.3 and older say all of it with `load_kg`.
 
-## 5. Terms
+## 5. Your own PostFX filters
 
-Profiles, widgets, dashboards and surface styles are free to make and to publish, and they are yours. The KAVDS core may not be changed, copied into other mods or uploaded again. The full text is in `LICENSE.txt`.
+*From 0.7.6 on.* A filter changes the whole picture, while driving and in the replay. Yours gets a button of its own in the list, in the group "From mods and your folder", and the same sliders as ours.
+
+```
+MyMod/42/media/kavds/filters/my_sunset.ini
+```
+
+```ini
+name     = Sunset drive
+name_ru  = Вечерняя поездка
+colours  = #2b1430 #a0412c #f08a3c #ffd9a0
+base     = cinema
+glow     = 160
+light    = 12
+colour   = 130
+frame    = 2.39
+text_right_bottom = {speed} KM/H
+```
+
+To try it without making a mod, put the file into `Zomboid/KAVDS_filters/`. Save it while you play and the new picture is there a second later, without a restart.
+
+There are three ways, and they can be mixed:
+
+| Way | What it takes | Example |
+|---|---|---|
+| numbers on top of a filter of ours | `base` and sliders | `example_sunset.ini` |
+| a table of colours from a picture editor | `lut` | `example_old_photo.ini` |
+| your own shader | `shader` | `example_night_vision.ini` and `.glsl` |
+
+### Lines of the file
+
+| Line | Meaning |
+|---|---|
+| `name`, `hint`, `effect_name` | name, tip, name of the "Effect" slider; for other languages add `name_ru`, `name_de` and so on |
+| `colours` | four colours for the button, `#rrggbb` |
+| `base` | the filter of ours to start from: `touge, anime, manga, neon, vhs, cctv, glitch, race, heli, cinema, rally, noir, dawn, arcade, mini, psx` |
+| `lut` | table of colours, a PNG beside the file |
+| `overlay` | picture on top of everything (PNG with transparency), stretched over the frame |
+| `shader` | GLSL file beside it |
+| `frame` | shape of the frame: `2.39`, `4:3`, `0` = the whole screen |
+| `text_left_top`, `text_right_top`, `text_left_bottom`, `text_right_bottom`, `text_middle` | inscriptions. `{speed}` `{time}` `{clock}` `{date}` `{rpm}` `{gear}` are filled in, `\n` starts a new line |
+
+Sliders: where they stand until the player moves them.
+
+| Slider | Range | Without `base` |
+|---|---|---|
+| `power` (strength of the filter) | 0..100 | 100 |
+| `effect`, `glow`, `colour`, `grain` | 0..200 | 100 |
+| `light`, `contrast` | -100..100 | 0 |
+| `dark` (dark edges) | 0..200 | 0 |
+| `blur` (shutter) | 0..300 | 100 |
+| `step` (pictures per second, 0 = all) | 0..60 | 0 |
+
+### A filter from a picture editor (LUT)
+
+1. Take a screenshot of the game and open it in any editor.
+2. Paste `neutral_lut.png` from the package on top of it. Do not change its size.
+3. Colour the whole picture as you like: curves, hue, contrast. No blur, noise or vignette here: the table keeps only colour.
+4. Cut the strip out again, exactly the same pixels, and save it as a PNG beside the `.ini`.
+5. Write `lut = name.png`.
+
+Ready-made tables work too: strips of 256 × 16, 1024 × 32, 4096 × 64, or a square of 512 × 512.
+
+### A filter with a shader
+
+The file needs one function: it gets a place on the screen and returns a colour.
+
+```glsl
+vec3 picture(vec2 uv, vec2 q) {
+    vec3 c = live(uv);
+    return mix(c, vec3(luma(c)), iKnob.y);
+}
+```
+
+`uv` is the place on the screen, 0..1 from the lower left corner. `q` is the same inside the frame. Light, contrast, colour, dark edges and the strength of the filter are added by KAVDS after your function.
+
+| Function | Gives |
+|---|---|
+| `live(uv)` | the colour the game has drawn |
+| `soft(uv, lod)` | the picture blurred; the larger `lod`, the softer |
+| `deep(uv)`, `place(uv, deep(uv))` | depth; where in the world this point is |
+| `car(place(...))` | true if this point is the car |
+| `lamps(uv)`, `lines(uv)` | glow round bright things; long rays |
+| `ink(uv, width)` | 1 on the outlines of things |
+| `rush(uv, beat, fine)` | speed lines at the edges |
+| `gain(want)`, `night(want)` | what to multiply by to lift a night; to darken a day |
+| `grain(uv, size, beat)`, `grained(c, n, k)` | noise; noise laid on a colour |
+| `luma(c)`, `tint(c, s)`, `bend(c, k)`, `red(c)` | brightness; saturation; contrast; how red it is |
+| `hash(vec2)`, `noise(vec2)` | random and smooth, 0..1 |
+| `ours(uv, q)` | the picture of the `base` filter, if one is named |
+| `graded(c)`, `overlay(q)` | a colour through your `lut`; your `overlay` picture. If you do not call them, KAVDS adds them at the end |
+| `sign_(q)` | 0..1: where the inscriptions are. If you do not call it, KAVDS lays them on top in a light colour |
+
+| Number | Meaning |
+|---|---|
+| `iKnob` | `x` strength, `y` effect, `z` glow, `w` grain; 1 = 100 on the slider |
+| `iTime` | seconds |
+| `iFast` | speed, 1 = 180 km/h |
+| `iJolt` | a blow or hard braking, 0..1 |
+| `iSpot` | `xy` is where the car is on the screen |
+| `iSize` | width, height, height / 1080, width / height |
+
+A mistake in the shader switches off only this filter, and the picture stays as it is without one. `console.txt` names the file and the line: `filter my.ini (MyMod): switched off: my.glsl line 12 ...`. Fix it, save, and it is tried again.
+
+## 6. Photo presets
+
+*From 0.7.6 on.* A preset is one line in a text file. A file can hold up to a hundred.
+
+```
+MyMod/42/media/kavds/photo/my_presets.txt
+```
+
+```
+Winter morning|film=5,filmpower=70,ev=30,contrast=-10,temp=-35,grain=20
+Garage night|film=2,stop=1,contrast=25,flare=50,halo=60,vignette=40
+```
+
+You do not have to write them by hand. Make a picture you like in the photo mode, press "Save", and take the line out of `Zomboid/KAVDS/photo_presets.txt`. To share it with a friend, send the file: it goes into `Zomboid/KAVDS_photo/`.
+
+| Name | What | Range |
+|---|---|---|
+| `film`, `filmpower` | film and its strength | 0..7, 0..100 |
+| `ev`, `contrast` | exposure (100 = one stop), contrast | -300..300, -100..100 |
+| `light`, `shadow` | bright places, shadows | -100..100 |
+| `sat`, `temp`, `tint` | saturation, warmth, tint | -100..100 |
+| `stop`, `blades` | aperture and its blades, by their number in the list | 0..10, 0..9 |
+| `glow`, `halo`, `flare`, `fringe`, `leak` | glow, halation, flares, colour fringe, light leak | 0..100 |
+| `grain`, `vignette` | grain, dark edges | 0..100 |
+| `shutter`, `follow` | shutter, and whether it follows the car | as in the window |
+| `date` | date in the corner | 0 or 1 |
+
+What you leave out stays as it comes. A preset does not touch the place, the focal length or the focus.
+
+## 7. Events: drift, jump, hit, stage
+
+*From 0.7.6 on.* KAVDS tells your code what has happened. No need to count angles or to look for blows yourself.
+
+```lua
+Events.OnGameStart.Add(function()
+  if not KAVDS_API or not KAVDS_API.on then return end
+  KAVDS_API.on("drift_end", "MyMod", function(e)
+    if e.seconds > 3 and not e.spin then
+      getPlayer():Say(string.format("%.0f m, %.0f degrees", e.metres, e.angle))
+    end
+  end)
+end)
+```
+
+| Function | What it does |
+|---|---|
+| `KAVDS_API.on(event, mod, fn)` | calls `fn(e)` every time; the same event and mod name again replaces the old function |
+| `KAVDS_API.off(event, mod)` | no more calls; `KAVDS_API.off(mod)` for every event |
+| `KAVDS_API.on("all", mod, fn)` | all events, the name is in `e.event` |
+| `KAVDS_API.car()` | the numbers of the car, as widgets get them (section 2), or `nil` |
+
+| Event | When | What is in `e` |
+|---|---|---|
+| `enter`, `leave` | got behind the wheel, got out | |
+| `engine_start`, `engine_stop`, `stall` | started, switched off, stalled | |
+| `shift` | a gear has taken | `from`, `to`, `rpm` |
+| `drift_start` | a slide of more than 12° above 22 km/h | `side` (`left` or `right`: where the tail goes), `angle` |
+| `drift_switch` | the slide changes sides | `side`, `angle` |
+| `drift_end` | the car is straight again | `seconds`, `metres`, `angle` (the largest), `top_kmh`, `spin` (true: it spun round) |
+| `jump`, `land` | the wheels leave the ground, and are back; only on stages with land of their own | `land` has `seconds`, `metres`, `take_off_kmh`, `blow` |
+| `hit` | a blow | `before_kmh`, `lost_kmh`, `side` (`front`, `back`, `left`, `right`), `power` 0..1 |
+| `stage_start` | crossed the start line of a stage from F8 | `stage` (always the same for the same road), `seed`, `metres`, `bends`, `jumps`, `offroad`, `backwards` |
+| `stage_finish` | made it to the end | the same and `seconds`, `top_kmh`, `average_kmh` |
+| `stage_quit` | gave up | the same and `seconds`, `share` 0..1, `why` (`back`, `left`, `out`) |
+
+Every event also has `event`, `vehicle`, `script`, `x`, `y`, `kmh`, `physics`. With the physics of the game only `enter`, `leave` and the stage events come.
+
+Widgets have two new fields: `car.stage` is how much of the stage is done, 0..1 (-1 = not on a stage), and `car.stageTime` is seconds since the start.
+
+If your function fails, only that function is taken off, and the error is in `console.txt` after `[KAVDS API]`.
+
+The example has two small finished mods: `KAVDS_Example_Drift.lua`, points for drifting, and `KAVDS_Example_Stage.lua`, a stopwatch with the best time of every stage.
+
+## 8. Stage recipes and codes
+
+*From 0.7.6 on.*
+
+### A recipe
+
+A recipe sets all the sliders of the F8 window at once. The player finds it there, under the "Recipes" button.
+
+```
+MyMod/42/media/kavds/stages/finland.ini
+```
+
+```ini
+name          = A thousand jumps
+name_ru       = Тысяча прыжков
+offroad       = 10
+bends         = 25
+width         = 7
+hills         = 90
+jumps         = 100
+gravel_packed = 60
+gravel_loose  = 30
+dirt_dry      = 10
+```
+
+| Name | What |
+|---|---|
+| `offroad` | from rally (0) to off-road (100) |
+| `bends`, `hills`, `jumps`, `puddles` | how many bends, crests, jumps, puddles |
+| `wild` | trees, bushes and stones beside the road |
+| `width` | width in squares, 3..12 |
+| `vary` | how much the width changes |
+| `shoulders`, `worn` | how dangerous the shoulders are, how worn in the track is |
+| `gravel_packed, gravel_loose, gravel_coarse, gravel_wash, dirt_dry, loam_sandy, clay_wet, mud_thick, mud_liquid, sand_loose, sand_quick, tarmac_broken` | how much of each surface. Name one, and there are only the ones you name |
+
+Everything but the width is 0..100. What you leave out stays as the player has it.
+
+Players make recipes right in the window: "Keep as a recipe" puts a file into `Zomboid/KAVDS_stages/`. That file can be sent to a friend or put into a mod.
+
+### A stage code
+
+A recipe is the character of a road. A code is one exact road: the same bends, the same jumps, at the same place of the map.
+
+- "Copy the code" in the F8 window puts the code on the clipboard. Stages that are already built have their own "Code" button.
+- "Paste a code" shows that road, ready to build.
+
+A code starts with `KAVDS1.` and fits into one message. Your friend needs the same map and the same version of KAVDS.
+
+## 9. Sounds of the car and of the ground
+
+*From 0.7.6 on.* Engine, turbo, tyres and gear changes from your own recordings. Only the cars you name get them. Cars of other mods are not touched.
+
+```
+MyMod/42/media/kavds/sounds/my_roadster.ini
+```
+
+```ini
+cars        = Base.myRoadster, Base.myRoadsterGT
+engine_900  = roadster/idle.ogg
+engine_2500 = roadster/mid.ogg
+engine_5000 = roadster/high.ogg
+coast_3000  = roadster/off.ogg
+turbo       = roadster/whistle.ogg
+blow_off    = roadster/pshh.ogg
+volume      = 90
+```
+
+| Line | What |
+|---|---|
+| `cars` | names of the vehicles, with commas. `*` (every car) is allowed only in the player's own folder |
+| `engine_<revs>` | a loop with the throttle open, recorded at these revs; two or three are enough, up to five sound better |
+| `coast_<revs>` | a loop with the throttle closed; optional |
+| `turbo` | a loop of the whistle, louder with boost |
+| `blow_off` | once, when the throttle closes under boost |
+| `tyres` | a loop of squealing tyres on a hard road |
+| `shift` | once for every gear |
+| `volume`, `engine_volume`, `turbo_volume`, `tyres_volume`, `shift_volume` | percent, 0..300 |
+
+What you leave out sounds as before. Formats: ogg, wav, flac, mp3. Use ogg or wav for loops: mp3 leaves a gap at the seam.
+
+**Recording an engine.** Hold the revs steady for two or three seconds, and write them in the name of the line. KAVDS bends the recording to the revs of the moment and fades from one to the next. The loop must close without a click: cut where the wave crosses zero, on a whole number of cycles.
+
+To try it without making a mod, put the files into `Zomboid/KAVDS_sounds/`. The player's volume sliders work on your sounds too. For now only the driver hears them.
+
+### The sounds of the ground
+
+KAVDS makes gravel, earth, asphalt, squeal and blows by itself, without recordings. Each of these sounds can be replaced with a recording of yours. Such a set counts for every car, so it needs no `cars` line.
+
+```ini
+roll_gravel     = ground/gravel.ogg
+roll_asphalt_50 = ground/road_slow.ogg
+roll_asphalt_120 = ground/road_fast.ogg
+slide_asphalt   = ground/squeal.ogg
+hit_pothole     = ground/hole1.ogg, ground/hole2.ogg
+```
+
+| Line | What |
+|---|---|
+| `roll_<surface>` | a loop: the tyres roll |
+| `roll_<surface>_<km/h>` | the same, recorded at this speed. Give two or three, and KAVDS fades from one to the next |
+| `slide_<surface>` | a loop: the tyres slide or spin; it can have a speed too, the speed of the slide |
+| `hit_<what>` | once; of several with commas one is taken by chance |
+| `roll_volume`, `slide_volume`, `hit_volume` | percent, 0..300 |
+
+- **Surfaces:** `asphalt, concrete, gravel, sand, grass, dirt, mud, railway, snow`. More exactly, for stages: `gravel_packed, gravel_loose, gravel_coarse, gravel_wash, dirt_dry, loam_sandy, clay_wet, mud_thick, mud_liquid, sand_loose, sand_quick, tarmac_broken`.
+- **Only for `roll_`:** `bush` and `tall_grass` along the sides of the car, `wet` for wet asphalt, `water` for driving through water.
+- **Blows:** `stone, clod, crack, pothole, manhole, bump, sleeper, rail, splash`.
+
+If the exact surface is missing, the nearest one is taken: `gravel` for `gravel_loose`, `mud` and then `dirt` for `mud_thick`. What you do not name at all sounds as before. If several sets have the same surface, the player's own folder counts, then the first mod in the list. `tyres` in the file of a car comes before `slide_asphalt`.
+
+The example has a finished set of real recordings: `example_ground.ini`.
+
+## 10. Your own spectators
+
+*From 0.7.6 on.* One file is one sort of people beside the stages: what they wear, what they hold, what they say and how they cheer.
+
+```
+MyMod/42/media/kavds/fans/drift_club.ini
+```
+
+```ini
+share          = 30
+together       = yes
+behaviour      = jumpers, shouters
+outfits        = Punk, Rocker, Young
+right_hand     = Base.MyPoster
+hold           = up
+say_near       = GOOO! | FULL THROTTLE!
+say_near_ru    = ДАВАЙ! | ТАПКУ В ПОЛ!
+do_drift_start = cheer, fist, jump
+do_hit         = cover, back
+sound_near     = voices/horn.ogg
+```
+
+| Line | What |
+|---|---|
+| `share` | how many of all the spectators they are, %; 25 if left out. If all mods together want more than 100, each gets its part |
+| `together` | `yes`: they stand in whole groups |
+| `dates` | `12-20..01-14` (month-day): they come only on these days, across the New Year too; always if left out. From version 0.7.6 |
+| `behaviour` | character: `lookers` (watch), `shouters` (shout), `camera` (film), `beer` (with a can), `calm`, `jumpers` (jump) |
+| `outfits` | outfits of the game, or your own |
+| `women` | share of women, %; if left out, as the player has chosen |
+| `right_hand`, `left_hand` | a model from `media/scripts`; `none` is an empty hand |
+| `hold` | `up`, `chest`, `low`: held upright and facing the road; `down`: as it lies in the hand |
+| `say_<moment>` | lines over the head, with a vertical bar between variants; in another language `say_<moment>_ru` |
+| `colour`, `talk` | colour of the lines, `#rrggbb`; how often they speak, % |
+| `sound_<moment>` | sounds beside the file, with commas |
+| `volume` | volume of the sounds, 0..200 |
+| `do_<event>` | what they do, with commas |
+
+**Moments** for `say_` and `sound_`: `comes` (the car is heard), `near` (it rushes by), `gone` (it is away), `bored`, `fear` (jumps out of its way), `any` (always fits). And every event of section 7: `say_drift_start`, `sound_stage_finish`.
+
+**What they can do** in `do_`: `cheer, jump, clap, wave, fist, point, cover, shrug, shout, thumb, nod, back`. Each of them reacts a little later than the others, so a crowd never moves as one.
+
+**A poster.** The handle of the model goes along the Y axis, the hand holds it at zero, and the front looks along the Z axis. A finished one is in the example: `models_X/KAVDS_ExamplePoster.x`, its picture `textures/KAVDS_ExamplePoster.png` (paint over it) and `scripts/KAVDS_Example_Poster.txt`.
+
+How many spectators there are is up to the player, in the F8 window. To try it without making a mod, use `Zomboid/KAVDS_fans/`. Save the file, and the crowd comes together anew. There are no spectators in multiplayer yet.
+
+## 11. Terms
+
+Profiles, widgets, dashboards, surface styles, filters, presets, recipes, sounds and spectators are free to make and to publish, and they are yours. Use only sounds, pictures and models you have the right to use. The KAVDS core may not be changed, copied into other mods or uploaded again. The full text is in `LICENSE.txt`.

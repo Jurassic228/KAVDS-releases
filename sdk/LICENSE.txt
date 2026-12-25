@@ -6,6 +6,7 @@ YOU MAY, freely and without asking:
 
   - make physics profiles for your own cars and for any other cars (.ini files, "media/kavds");
   - make widgets, dashboards and maps with the KAVDS interface engine;
+  - make surface styles, filters, photo presets, stage recipes, sounds and spectators for KAVDS;
   - copy and change everything in "example", "template.ini" and the files in "profiles" for this;
   - publish all of that in your own mods. What you make is yours;
   - run the check tool (kavds.bat) on your profiles.
@@ -27,6 +28,7 @@ For anything else, ask the author first. KAVDS comes as it is, without any warra
 
   - делать профили физики для своих и любых других машин (файлы .ini, "media/kavds");
   - делать виджеты, приборки и карты на интерфейсном движке KAVDS;
+  - делать для KAVDS покрытия, фильтры, пресеты фото, рецепты допов, звуки и зрителей;
   - для этого копировать и менять всё из "example", "template.ini" и файлы из "profiles";
   - публиковать всё это в своих модах. Сделанное тобой принадлежит тебе;
   - проверять свои профили программой kavds.bat.
