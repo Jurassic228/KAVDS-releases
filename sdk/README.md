@@ -16,7 +16,8 @@ From version **0.7.6** on also:
 7. hear from Lua about **events**: drift, jump, hit, gear, start and finish of a stage;
 8. put together a **stage recipe**, and give a friend one exact stage as a **code**;
 9. give a car **its own sounds**: engine, turbo, tyres, and replace **the sounds of the ground**;
-10. bring **your own spectators**: outfits, posters, lines, voices, reactions.
+10. bring **your own spectators**: outfits, posters, lines, voices, reactions;
+11. write **stories for the zombie co-driver**: who he was, his road stories and how he died.
 
 Much of this needs no code and not even a mod: a text file in a folder, and a second later it is in the game. Older versions of KAVDS just do not notice the new files.
 
@@ -29,8 +30,9 @@ Much of this needs no code and not even a mod: a text file in a folder, and a se
 | stage recipe | `Zomboid/KAVDS_stages/` |
 | sounds | `Zomboid/KAVDS_sounds/` |
 | spectators | `Zomboid/KAVDS_fans/` |
+| co-driver stories | `Zomboid/KAVDS_mate/` |
 
-The `Zomboid` folder is in your user folder: `C:\Users\name\Zomboid`. KAVDS finds a new folder within ten seconds or so. In a mod the same files lie in `42/media/kavds/`, in the folders `surfaces`, `filters`, `photo`, `stages`, `sounds`, `fans`; the physics of cars lies in `kavds` itself.
+The `Zomboid` folder is in your user folder: `C:\Users\name\Zomboid`. KAVDS finds a new folder within ten seconds or so. In a mod the same files lie in `42/media/kavds/`, in the folders `surfaces`, `filters`, `photo`, `stages`, `sounds`, `fans`, `mate`; the physics of cars lies in `kavds` itself.
 
 Your mod does not have to depend on KAVDS. Without KAVDS the game ignores these files, and the car drives as its vehicle script says.
 
@@ -42,7 +44,7 @@ Your mod does not have to depend on KAVDS. Without KAVDS the game ignores these 
 | `profiles/` | the cars KAVDS ships with, to start from |
 | `neutral_lut.png` | an untouched table of colours for a filter of yours |
 | `example/KAVDS_Example/` | a working mod with a finished example for every section: copy it and change it |
-| `tools/` | what the checker needs to run |
+| `tools/` | what the checker needs to run, and `mate_editor.html`, the editor of co-driver stories |
 | `LICENSE.txt` | what is allowed |
 
 ## 1. Physics for your car
@@ -714,6 +716,69 @@ sound_near     = voices/horn.ogg
 
 How many spectators there are is up to the player, in the F8 window. To try it without making a mod, use `Zomboid/KAVDS_fans/`. Save the file, and the crowd comes together anew. There are no spectators in multiplayer yet.
 
-## 11. Terms
+## 11. Co-driver stories
 
-Profiles, widgets, dashboards, surface styles, filters, presets, recipes, sounds and spectators are free to make and to publish, and they are yours. Use only sounds, pictures and models you have the right to use. The KAVDS core may not be changed, copied into other mods or uploaded again. The full text is in `LICENSE.txt`.
+*From 0.7.6 on.* Honk at the spectators, and one of those nearby may get in beside you: each has a 30 % chance. On the road he tells stories of his life before, and in the end how he became a zombie. Who he was is seen by his clothes. One file is one such man.
+
+```
+MyMod/42/media/kavds/mate/firefighter_joe.txt
+```
+
+```
+# Joe, a fireman from West Point
+name_ru = Пожарный
+name_en = Fireman
+outfits = Fireman, FiremanFullSuit
+weight  = 0
+
+[hello]
+ru: Привет. Пахнет дымом? Это от меня, не волнуйся.
+en: Hi. Smell smoke? That's me, don't worry.
+
+[story]
+ru: Снимал я как-то кота с дерева. | Кот слез сам. | А я остался.
+en: Once I was getting a cat down from a tree. | The cat came down by itself. | I stayed.
+
+[death]
+ru: В июле нас вызвали в Вест-Пойнт: горит аптека. | Горела не аптека. | Кусались.
+en: In July they called us to West Point: a pharmacy on fire. | It wasn't the pharmacy. | They were biting.
+
+[drift]
+ru: Боком! Как на пожарной лестнице.
+en: Sideways! Like on a fire ladder.
+```
+
+The name of the file is the name of the man in the code (`firefighter_joe`), so give it one of your own. If two mods have a file of the same name, only one is read, and the log says which was left out.
+
+| Line | What |
+|---|---|
+| `name_ru`, `name_en` | his name over the subtitles |
+| `outfits` | outfits of the game, with commas, as in `media/clothing/clothing.xml`. A spectator in one of them is this man. People in these outfits also stand in the crowd, so the player sees who is who before honking |
+| `weight` | how often he is the one when the clothes tell nothing; 10 if left out, `0`: only by his outfits |
+
+Who gets in: first by his outfit; at the New Year the Santas are `santa`; otherwise by chance, with the weights.
+
+**Parts** in square brackets:
+
+| Part | When |
+|---|---|
+| `[hello]` | once, when he sits down |
+| `[story]` | one after another, in an order of his own, with a pause between them |
+| `[death]` | once: how he became a zombie. After three stories and four minutes in the car, or when all the stories are told. He remembers that he told it |
+| `[drift]`, `[jump]`, `[hit]` | after a drift, a landing, a blow |
+| `[start]`, `[finish]`, `[stall]` | start and finish of a stage, a stalled engine |
+| `[bye]` | when he gets out |
+
+For a moment he speaks in 65 cases out of 100 and not more often than once in 14 seconds; a story he was telling goes on after it.
+
+**One entry** is a line `ru:` and its `en:` under it. Text after `|` is the next replica: each is shown alone in the subtitles and over his head, up to 11 seconds. Keep a replica under 150 letters. A line starting with `#` is a note. In other languages of the game the `en:` text is shown.
+
+**Common words.** `_all.txt` holds words of any co-driver for `[drift]` … `[bye]`, when his own file has none. A file `_all.txt` in `Zomboid/KAVDS_mate/` replaces ours.
+
+**The editor.** Open `tools/mate_editor.html` in a browser: fields for the lines above, Russian and English side by side, one line one replica. It shows a missing translation and too long replicas, plays a part with the timing of the game, and saves the `.txt`. Drop a file on it to open it.
+
+In the F8 window, on the sounds page, the player chooses whether the co-driver tells stories, how loud his voice is, how often he talks, and how many people of the professions stand in the crowd. To try it without making a mod, use `Zomboid/KAVDS_mate/`: a saved file is read anew at the next co-driver. There is no co-driver in multiplayer yet.
+
+## 12. Terms
+
+Profiles, widgets, dashboards, surface styles, filters, presets, recipes, sounds, spectators and co-driver stories are free to make and to publish, and they are yours. Use only sounds, pictures and models you have the right to use. The KAVDS core may not be changed, copied into other mods or uploaded again. The full text is in `LICENSE.txt`.
